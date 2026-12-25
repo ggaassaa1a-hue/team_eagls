@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>تعلّم التشفير: قيصر، الزكزاك، هيل، بلاي فير</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f3f6f9;
+            --card: #fff;
+            --ink: #12263a;
+            --mut: #58697b;
+            --line: #d3dbe4;
+            --a: #0b8f7e;
+            --a2: #e6f6f3;
+            --k: #b57d00;
+            --k2: #fff4d6;
+            --r: #c93b63;
+            --r2: #fde8ee;
+            --grid: rgba(18, 38, 58, .05);
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0d1620;
+                --card: #152231;
+                --ink: #e6edf5;
+                --mut: #9fb0c1;
+                --line: #2a3b4e;
+                --a: #3fd1bd;
+                --a2: #12332f;
+                --k: #f2c14e;
+                --k2: #3a2f10;
+                --r: #ff7a9c;
+                --r2: #3b1824;
+                --grid: rgba(230, 237, 245, .05)
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0d1620;
+            --card: #152231;
+            --ink: #e6edf5;
+            --mut: #9fb0c1;
+            --line: #2a3b4e;
+            --a: #3fd1bd;
+            --a2: #12332f;
+            --k: #f2c14e;
+            --k2: #3a2f10;
+            --r: #ff7a9c;
+            --r2: #3b1824;
+            --grid: rgba(230, 237, 245, .05)
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Cairo, Tahoma, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.8;
+            background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 24px 24px
+        }
+
+        header {
+            padding: 28px 16px 12px;
+            max-width: 860px;
+            margin: auto
+        }
+
+        h1 {
+            font-size: clamp(26px, 6vw, 40px);
+            margin: 0;
+            font-weight: 800;
+            line-height: 1.3
+        }
+
+        header p {
+            color: var(--mut);
+            margin: 6px 0 0
+        }
+
+        nav {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 5;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            gap: 6px;
+            padding: 8px 12px;
+            overflow-x: auto;
+            max-width: 100%
+        }
+
+        nav button {
+            font: inherit;
+            font-weight: 600;
+            border: 1.5px solid var(--line);
+            background: var(--card);
+            color: var(--ink);
+            padding: 6px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+        nav button.on {
+            background: var(--a);
+            border-color: var(--a);
+            color: #fff
+        }
+
+        @media (prefers-color-scheme:dark) {
+            nav button.on {
+                color: #06201c
+            }
+        }
+
+        main {
+            max-width: 860px;
+            margin: auto;
+            padding: 14px 14px 60px
+        }
+
+        section {
+            display: none
+        }
+
+        section.on {
+            display: block
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 22px 0 6px
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 20px 0 6px;
+            color: var(--a)
+        }
+
+        .box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin: 12px 0
+        }
+
+        .formula {
+            background: var(--k2);
+            border-right: 5px solid var(--k);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 10px 0;
+            font-weight: 600
+        }
+
+        .formula b {
+            color: var(--k)
+        }
+
+        .f {
+            direction: ltr;
+            text-align: center;
+            font-family: Consolas, monospace;
+            font-size: 17px;
+            margin: 4px 0
+        }
+
+        .tip {
+            background: var(--a2);
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin: 10px 0
+        }
+
+        .warn {
+            background: var(--r2);
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin: 10px 0
+        }
+
+        ol,
+        ul {
+            padding-inline-start: 22px
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin: 8px 0 2px;
+            font-size: 14px
+        }
+
+        input,
+        select {
+            font: inherit;
+            width: 100%;
+            padding: 8px 10px;
+            border: 1.5px solid var(--line);
+            border-radius: 10px;
+            background: var(--bg);
+            color: var(--ink);
+            direction: ltr;
+            text-align: left
+        }
+
+        input:focus-visible,
+        select:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--k);
+            outline-offset: 1px
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .row>div {
+            flex: 1;
+            min-width: 120px
+        }
+
+        .btn {
+            font: inherit;
+            font-weight: 700;
+            border: 0;
+            background: var(--a);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px 6px 0 0
+        }
+
+        @media (prefers-color-scheme:dark) {
+            .btn {
+                color: #06201c
+            }
+        }
+
+        .btn.alt {
+            background: var(--card);
+            color: var(--ink);
+            border: 1.5px solid var(--line)
+        }
+
+        .out {
+            margin-top: 12px
+        }
+
+        .res {
+            direction: ltr;
+            text-align: center;
+            font-family: Consolas, monospace;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: var(--a);
+            background: var(--a2);
+            border-radius: 10px;
+            padding: 8px;
+            margin: 10px 0;
+            word-break: break-all
+        }
+
+        .scroll {
+            overflow-x: auto;
+            max-width: 100%
+        }
+
+        table {
+            border-collapse: collapse;
+            direction: ltr;
+            font-size: 14px;
+            margin: 8px auto
+        }
+
+        td,
+        th {
+            border: 1px solid var(--line);
+            padding: 4px 8px;
+            text-align: center;
+            white-space: nowrap
+        }
+
+        th {
+            background: var(--a2)
+        }
+
+        .strip {
+            display: flex;
+            direction: ltr;
+            margin: 4px 0;
+            justify-content: center
+        }
+
+        .strip span {
+            min-width: 26px;
+            text-align: center;
+            border: 1px solid var(--line);
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            padding: 1px 0
+        }
+
+        .strip .i {
+            font-size: 10px;
+            color: var(--mut);
+            border: 0
+        }
+
+        .strip .p span,
+        .strip.p span {
+            background: var(--card)
+        }
+
+        .strip.c span:not(.i) {
+            background: var(--k2);
+            color: var(--k);
+            font-weight: 700
+        }
+
+        .grid {
+            direction: ltr;
+            display: grid;
+            gap: 3px;
+            justify-content: center;
+            margin: 8px 0
+        }
+
+        .grid div {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-weight: 700;
+            border: 1px dashed var(--line);
+            color: var(--mut)
+        }
+
+        .grid .r0 {
+            background: var(--a2);
+            color: var(--a);
+            border: 1px solid var(--a)
+        }
+
+        .grid .r1 {
+            background: var(--k2);
+            color: var(--k);
+            border: 1px solid var(--k)
+        }
+
+        .grid .r2 {
+            background: var(--r2);
+            color: var(--r);
+            border: 1px solid var(--r)
+        }
+
+        .lines {
+            direction: ltr;
+            font-family: Consolas, monospace;
+            text-align: left;
+            line-height: 1.9
+        }
+
+        .lines i {
+            font-style: normal;
+            font-weight: 700
+        }
+
+        .calc {
+            direction: ltr;
+            text-align: left;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 6px 10px;
+            margin: 4px 0;
+            overflow-x: auto
+        }
+
+        .q {
+            font-weight: 600
+        }
+
+        .fb {
+            margin-top: 8px;
+            font-weight: 700
+        }
+
+        .ok {
+            color: var(--a)
+        }
+
+        .no {
+            color: var(--r)
+        }
+
+        .bar {
+            height: 8px;
+            background: var(--line);
+            border-radius: 6px;
+            overflow: hidden
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--a);
+            width: 0;
+            transition: width .3s
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .bar i {
+                transition: none
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px 14px 30px;
+            color: var(--mut);
+            border-top: 1px solid var(--line);
+            margin-top: 20px;
+            font-size: 14px
+        }
+
+        .credit {
+            direction: ltr;
+            text-align: right;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--mut);
+            letter-spacing: .5px
+        }
+
+        .credit b {
+            color: var(--a)
+        }
+
+        footer b {
+            color: var(--a)
+        }
+
+        .mx {
+            display: inline-grid;
+            direction: ltr;
+            gap: 4px 14px;
+            padding: 6px 14px;
+            position: relative;
+            vertical-align: middle;
+            font-family: Consolas, monospace;
+            font-size: 16px;
+            text-align: center
+        }
+
+        .mx::before,
+        .mx::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 7px;
+            border: 2px solid var(--ink)
+        }
+
+        .mx::before {
+            left: 0;
+            border-right: 0
+        }
+
+        .mx::after {
+            right: 0;
+            border-left: 0
+        }
+
+        .mx span {
+            min-width: 24px
+        }
+
+        .mx .L {
+            color: var(--a);
+            font-weight: 700
+        }
+
+        .eq {
+            direction: ltr;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+            font-family: Consolas, monospace;
+            font-size: 18px
+        }
+
+        .sq {
+            direction: ltr;
+            display: grid;
+            grid-template-columns: repeat(5, 34px);
+            gap: 3px;
+            justify-content: center;
+            margin: 8px 0
+        }
+
+        .sq div {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-weight: 700;
+            border: 1px solid var(--line);
+            background: var(--card)
+        }
+
+        .sq .key {
+            background: var(--a2);
+            color: var(--a);
+            border-color: var(--a)
+        }
+
+        .sq.sm {
+            grid-template-columns: repeat(5, 24px);
+            gap: 2px;
+            margin: 4px 0
+        }
+
+        .sq.sm div {
+            width: 24px;
+            height: 24px;
+            font-size: 12px;
+            border-radius: 5px;
+            color: var(--mut)
+        }
+
+        .sq .r0 {
+            background: var(--a2);
+            color: var(--a) !important;
+            border: 1.5px solid var(--a)
+        }
+
+        .sq .r1 {
+            background: var(--k2);
+            color: var(--k) !important;
+            border: 1.5px solid var(--k)
+        }
+
+        .sq .r2 {
+            background: var(--r2);
+            color: var(--r) !important;
+            border: 1.5px solid var(--r)
+        }
+
+        .pairs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            direction: ltr
+        }
+
+        .pairs .pc {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 8px 10px;
+            text-align: center;
+            background: var(--bg)
+        }
+
+        .pairs .pc b {
+            font-family: Consolas, monospace;
+            font-size: 16px
+        }
+
+        .pairs .pc small {
+            display: block;
+            color: var(--mut);
+            font-size: 12px;
+            direction: rtl
+        }
+
+        .legend {
+            text-align: center;
+            font-size: 13px;
+            color: var(--mut)
+        }
+
+        .legend span {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            vertical-align: middle;
+            margin: 0 4px
+        }
+
+        .code {
+            direction: ltr;
+            text-align: left;
+            font-family: Consolas, monospace;
+            font-size: 14.5px;
+            line-height: 1.7;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px 0;
+            margin: 10px 0;
+            overflow-x: auto;
+            counter-reset: ln
+        }
+
+        .code div {
+            white-space: pre;
+            padding: 0 14px 0 0
+        }
+
+        .code div::before {
+            counter-increment: ln;
+            content: counter(ln);
+            display: inline-block;
+            width: 34px;
+            padding-right: 12px;
+            margin-right: 12px;
+            text-align: right;
+            color: var(--mut);
+            border-right: 1px solid var(--line);
+            opacity: .8
+        }
+
+        .code .kw {
+            color: var(--r);
+            font-weight: 700
+        }
+
+        .code .fn {
+            color: var(--a);
+            font-weight: 700
+        }
+
+        .code .st {
+            color: var(--k)
+        }
+
+        .code .nu {
+            color: var(--k);
+            font-weight: 700
+        }
+
+        .code .cm {
+            color: var(--mut);
+            font-style: italic
+        }
+
+        .term {
+            direction: ltr;
+            text-align: left;
+            font-family: Consolas, monospace;
+            font-size: 14.5px;
+            background: #0d1620;
+            color: #e6edf5;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin: 8px 0;
+            white-space: pre-wrap;
+            word-break: break-all
+        }
+
+        .term .in {
+            color: #3fd1bd
+        }
+
+        .codehead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px
+        }
+
+        .codehead h3 {
+            margin: 0
+        }
+
+        .codehead .btn {
+            margin: 0
+        }
+
+        .code .blank {
+            width: auto;
+            display: inline-block;
+            padding: 0 4px;
+            margin: 0 2px;
+            font: inherit;
+            border-radius: 6px;
+            border: 1.5px dashed var(--k);
+            background: var(--k2);
+            color: var(--ink);
+            text-align: center
+        }
+
+        .lnum {
+            direction: ltr;
+            display: inline-block;
+            font-family: Consolas, monospace;
+            background: var(--a2);
+            color: var(--a);
+            border-radius: 6px;
+            padding: 0 6px;
+            font-weight: 700;
+            font-size: 13px
+        }
+
+        .yt {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-right: 5px solid #e0322f;
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin: 12px 0
+        }
+
+        .yt .ic {
+            flex: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #e0322f;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .yt .tx {
+            flex: 1;
+            min-width: 180px
+        }
+
+        .yt .tx b {
+            display: block
+        }
+
+        .yt .tx span {
+            color: var(--mut);
+            font-size: 14px
+        }
+
+        .yt .btn {
+            margin: 0;
+            text-decoration: none;
+            background: #e0322f;
+            color: #fff
+        }
+
+        .yt .btn.soon {
+            background: var(--bg);
+            color: var(--mut);
+            border: 1.5px dashed var(--line);
+            cursor: default
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="credit">Created by <b>Team Eagles</b></div>
+        <h1>تعلّم التشفير خطوة بخطوة</h1>
+        <p>شرح وقوانين ورسومات وأمثلة محلولة لأربع طرق: قيصر، الزكزاك، شفرة هيل، وبلاي فير. وبعدها اختبر نفسك.</p>
+        <div class="yt" id="ytBox"></div>
+    </header>
+    <nav id="nav"></nav>
+    <main>
+
+        <section id="s0">
+            <h2>شفرة قيصر (Caesar Cipher)</h2>
+            <div class="box">
+                <p>هاي أبسط طريقة تشفير. ناخذ كل حرف بالرسالة ونزيحه عدد ثابت من الحروف بالأبجدية، وهذا العدد اسمه
+                    <b>المفتاح k</b>. إذا وصلنا لآخر حرف Z نرجع نبدي من A من جديد، وعشان هيج نستخدم mod 26.
+                </p>
+                <p>كل حرف ناخذ رقمه: A=0، B=1، ... Z=25.</p>
+                <div id="cAlpha" class="scroll"></div>
+                <div class="formula"><b>قانون التشفير:</b>
+                    <div class="f">C = (P + k) mod 26</div><b>قانون فك التشفير:</b>
+                    <div class="f">P = (C − k) mod 26</div>
+                </div>
+                <div class="tip">P = رقم حرف الرسالة الأصلية، C = رقم حرف الرسالة المشفرة، k = المفتاح.</div>
+            </div>
+            <h3>شلون نشفّر؟</h3>
+            <ol>
+                <li>حوّل كل حرف لرقمه (A=0 ... Z=25).</li>
+                <li>اجمع المفتاح k على الرقم.</li>
+                <li>خذ باقي القسمة على 26 (يعني إذا طلع أكبر من 25 اطرح منه 26).</li>
+                <li>رجّع الأرقام حروف.</li>
+            </ol>
+            <h3>مثال محلول: شفّر HELLO بمفتاح 3</h3>
+            <div class="box scroll" id="cEx"></div>
+            <h2>فك التشفير بقيصر</h2>
+            <div class="box">
+                <p>فك التشفير هو العكس بالضبط: بدل ما نجمع المفتاح <b>نطرحه</b>. يعني نرجع كل حرف للخلف k خطوة.</p>
+                <ol>
+                    <li>حوّل كل حرف من النص المشفر لرقمه.</li>
+                    <li>اطرح المفتاح k من الرقم.</li>
+                    <li>إذا طلع الناتج <b>سالب</b>، اجمع عليه 26 (مثلاً 1 − 3 = −2، ونجمع 26 يصير 24 يعني Y).</li>
+                    <li>رجّع الأرقام حروف فتطلع الرسالة الأصلية.</li>
+                </ol>
+                <div class="tip"><b>حيلة:</b> فك التشفير بمفتاح k يساوي تشفير بمفتاح (26 − k). مثلاً فك مفتاح 3 = تشفير
+                    بمفتاح 23.</div>
+                <div class="warn"><b>إذا ما تعرف المفتاح:</b> جرّب كل المفاتيح من 1 إلى 25 لحد ما تطلع كلمة مفهومة، وهاي
+                    اسمها هجوم القوة الغاشمة (Brute Force) لأن عدد المفاتيح قليل.</div>
+            </div>
+            <h3>مثال محلول: فك KHOOR بمفتاح 3</h3>
+            <div class="box scroll" id="cDec"></div>
+            <h3>جرّب بنفسك</h3>
+            <div class="box">
+                <div class="row">
+                    <div><label>النص (حروف إنكليزية)</label><input id="cT" value="HELLO"></div>
+                    <div><label>المفتاح k</label><input id="cK" type="number" value="3"></div>
+                    <div><label>العملية</label><select id="cM">
+                            <option value="e">تشفير</option>
+                            <option value="d">فك تشفير</option>
+                        </select></div>
+                </div>
+                <button class="btn" id="cGo">احسب</button>
+                <div class="out" id="cOut"></div>
+            </div>
+        </section>
+
+        <section id="s1">
+            <h2>شفرة الزكزاك (Rail Fence)</h2>
+            <div class="box">
+                <p>هنا ما نغيّر الحروف، بس نغيّر <b>أماكنها</b>. نكتب الرسالة بشكل متعرج (زكزاك) على كم صف، والمفتاح هو
+                    <b>عدد الصفوف</b> (2 أو 3). بعدين نقرأ الصف الأول كله، بعده الثاني، بعده الثالث، وهذا هو النص
+                    المشفر.
+                </p>
+                <div class="formula"><b>الفكرة:</b> انزل حرف حرف بين الصفوف وبعدين اطلع، وكرر لحد نهاية الرسالة.<div
+                        class="f">مفتاح 2: صف1، صف2، صف1، صف2 ...</div>
+                    <div class="f">مفتاح 3: صف1، صف2، صف3، صف2، صف1 ...</div>
+                </div>
+            </div>
+            <h3>شلون نشفّر؟</h3>
+            <ol>
+                <li>شيل المسافات واكتب الحروف زكزاك على k صفوف.</li>
+                <li>اقرأ الصفوف من فوق لتحت، وكل صف من اليسار لليمين.</li>
+                <li>الصق الصفوف ببعض، وهذا النص المشفر.</li>
+            </ol>
+            <h3>مثال: شفّر HELLOWORLD بمفتاح 2</h3>
+            <div class="box scroll" id="rEx2"></div>
+            <h3>مثال: شفّر HELLOWORLD بمفتاح 3</h3>
+            <div class="box scroll" id="rEx3"></div>
+            <h2>فك التشفير بالزكزاك</h2>
+            <div class="box">
+                <p>هنا الفكرة نعيد بناء نفس الشكل المتعرج. الشي المهم إنه <b>شكل الزكزاك يعتمد بس على عدد الحروف وعلى
+                        المفتاح</b>، يعني نكدر نرسمه حتى قبل ما نعرف الحروف.</p>
+                <ol>
+                    <li><b>ارسم الشكل بنقاط:</b> عدّ الحروف في النص المشفر (n) وارسم زكزاك بنفس العدد من النقاط.</li>
+                    <li><b>احسب عدد النقاط بكل صف:</b> مثلاً HELLOWORLD (10 حروف) بمفتاح 3 يطلع الصف1 = 3، الصف2 = 5،
+                        الصف3 = 2.</li>
+                    <li><b>قسّم النص المشفر:</b> أول 3 حروف للصف الأول، بعدهم 5 للصف الثاني، والباقي للثالث.</li>
+                    <li><b>املأ كل صف</b> من اليسار لليمين بحروفه.</li>
+                    <li><b>اقرأ بحركة الزكزاك:</b> انزل واطلع من العمود الأول لآخر عمود، وهاي الرسالة الأصلية.</li>
+                </ol>
+                <div class="tip">بمفتاح 2: المواضع الفردية (1، 3، 5 ...) للصف الأول والزوجية للصف الثاني، فعدد حروف الصف
+                    الأول = نص العدد الكلي (مقرّب لفوق).</div>
+                <div class="warn">أكثر غلطة للطلاب: يقسمون النص المشفر نصين متساويين. لا! عدد حروف كل صف يطلع من الرسم،
+                    وغالباً مختلف بين الصفوف.</div>
+            </div>
+            <h3>مثال: فك HLOOLELWRD بمفتاح 2</h3>
+            <div class="box scroll" id="rDec2"></div>
+            <h3>مثال: فك HOLELWRDLO بمفتاح 3</h3>
+            <div class="box scroll" id="rDec3"></div>
+            <h3>جرّب بنفسك</h3>
+            <div class="box">
+                <div class="row">
+                    <div><label>النص</label><input id="rT" value="HELLOWORLD"></div>
+                    <div><label>المفتاح</label><select id="rK">
+                            <option>2</option>
+                            <option>3</option>
+                        </select></div>
+                    <div><label>العملية</label><select id="rM">
+                            <option value="e">تشفير</option>
+                            <option value="d">فك تشفير</option>
+                        </select></div>
+                </div>
+                <button class="btn" id="rGo">احسب</button>
+                <div class="out" id="rOut"></div>
+            </div>
+        </section>
+
+        <section id="s2">
+            <h2>شفرة هيل (Hill Cipher)</h2>
+            <div class="box">
+                <p>هاي تشفّر مجموعة حروف مرة وحدة مو حرف حرف، وتستخدم <b>مصفوفة مفتاح K</b>. إذا المصفوفة 2×2 نقسم
+                    الرسالة أزواج، وإذا 3×3 نقسمها ثلاثيات.</p>
+                <div class="formula"><b>قانون التشفير:</b>
+                    <div class="f">C = K × P (mod 26)</div>
+                    <div class="eq" id="hF2"></div>
+                    <div class="eq" id="hF3"></div>
+                    <div class="f">مصفوفة 2×2:<br>C1 = (a·P1 + b·P2) mod 26<br>C2 = (c·P1 + d·P2) mod 26</div>
+                    <div class="f">مصفوفة 3×3:<br>C1 = (a·P1 + b·P2 + c·P3) mod 26<br>C2 = (d·P1 + e·P2 + f·P3) mod
+                        26<br>C3 = (g·P1 + h·P2 + i·P3) mod 26</div>
+                </div>
+                <div class="warn">إذا عدد الحروف ما يكمّل المجموعة الأخيرة نضيف حرف X لحد ما يكتمل.
+                </div>
+            </div>
+            <h3>شلون نشفّر؟</h3>
+            <ol>
+                <li>شيل المسافات وقسّم الرسالة لمجموعات (أزواج أو ثلاثيات).</li>
+                <li>حوّل كل حرف لرقمه (A=0 ... Z=25).</li>
+                <li>اضرب كل صف من المصفوفة بعمود الأرقام (اضرب وبعدين اجمع).</li>
+                <li>خذ mod 26 لكل ناتج وحوّله لحرف.</li>
+            </ol>
+            <h3>مثال 2×2: شفّر HELP بالمصفوفة [[3,3],[2,5]]</h3>
+            <div class="box scroll" id="hEx"></div>
+            <h3>مثال 3×3: شفّر ACT بالمصفوفة [[6,24,1],[13,16,10],[20,17,15]]</h3>
+            <div class="box scroll" id="hEx3"></div>
+            <h2>فك التشفير بهيل</h2>
+            <div class="box">
+                <p>فك التشفير هو العكس: بدل المصفوفة K نستخدم <b>معكوسها K⁻¹</b> (mod 26)، ونضربه بأرقام النص المشفر
+                    فترجع
+                    الرسالة الأصلية.</p>
+                <div class="formula"><b>قانون فك التشفير:</b>
+                    <div class="f">P = K⁻¹ × C (mod 26)</div>
+                    <b>قانون المعكوس:</b>
+                    <div class="f">K⁻¹ = det⁻¹ × adj(K) (mod 26)</div>
+                    <div class="eq" id="hFi"></div>
+                </div>
+                <h3>شلون نلگى المعكوس K⁻¹؟</h3>
+                <ol>
+                    <li><b>احسب المحدد det:</b> بالـ 2×2 يطلع det = a·d − b·c، وبعدين خذ mod 26.</li>
+                    <li><b>لگى معكوس det:</b> دوّر على رقم x من 1 إلى 25 يخلي (det × x) mod 26 = 1. هذا هو det⁻¹.</li>
+                    <li><b>احسب adj(K):</b> بالـ 2×2 بدّل مكان a و d، وخلي إشارة b و c سالبة. وبالـ 3×3 نحسب العوامل
+                        المرافقة (cofactors) ونقلبها (transpose).</li>
+                    <li><b>اضرب det⁻¹ بكل عنصر من adj(K)</b> وخذ mod 26 لكل عنصر، فتطلع K⁻¹.</li>
+                    <li><b>فك النص:</b> قسّم النص المشفر لمجموعات، واضرب K⁻¹ بكل مجموعة مثل التشفير بالضبط.</li>
+                </ol>
+                <div class="tip"><b>معكوسات mod 26 اللي تحتاجها:</b>
+                    <div class="f">1→1 · 3→9 · 5→21 · 7→15 · 9→3 · 11→19 · 15→7 · 17→23 · 19→11 · 21→5 · 23→17 · 25→25
+                    </div>
+                </div>
+                <div class="warn"><b>انتبه:</b> إذا det طلع <b>زوجي أو 13</b> (يعني يشترك ويه 26 بعامل)، المصفوفة ما
+                    إلها
+                    معكوس وما نكدر نفك فيها. وإذا طلع الرقم سالب بأي خطوة اجمع عليه 26.</div>
+            </div>
+            <h3>مثال 2×2: فك HIAT بالمصفوفة [[3,3],[2,5]]</h3>
+            <div class="box scroll" id="hDec"></div>
+            <h3>مثال 3×3: فك POH بالمصفوفة [[6,24,1],[13,16,10],[20,17,15]]</h3>
+            <div class="box scroll" id="hDec3"></div>
+            <h3>جرّب بنفسك</h3>
+            <div class="box">
+                <div class="row">
+                    <div><label>العملية</label><select id="hO">
+                            <option value="e">تشفير</option>
+                            <option value="d">فك تشفير</option>
+                        </select></div>
+                    <div><label>حجم المصفوفة</label><select id="hS">
+                            <option value="2">2×2</option>
+                            <option value="3">3×3</option>
+                        </select></div>
+                </div>
+                <label>النص</label><input id="hT" value="HELP">
+                <label>عناصر المصفوفة (صف بصف)</label>
+                <div id="hM"></div>
+                <button class="btn" id="hGo">احسب</button>
+                <div class="out" id="hOut"></div>
+            </div>
+        </section>
+
+        <section id="s3">
+            <h2>شفرة بلاي فير (Playfair Cipher)</h2>
+            <div class="box">
+                <p>هاي تشفّر <b>كل حرفين سوا</b> باستخدام <b>مربع 5×5</b> من الحروف نبنيه من <b>كلمة المفتاح</b>.
+                    الأبجدية
+                    26 حرف والمربع بي 25 خانة، فنعتبر <b>I و J حرف واحد</b>.</p>
+                <h3>1) بناء المربع</h3>
+                <ol>
+                    <li>اكتب حروف كلمة المفتاح بالترتيب، و<b>كل حرف مرة وحدة بس</b> (المكرر نشيله).</li>
+                    <li>كمّل باقي حروف الأبجدية بالترتيب (بدون الحروف اللي انكتبت، وبدون J).</li>
+                    <li>املأ المربع صف صف، من اليسار لليمين.</li>
+                </ol>
+                <div id="pSqKey"></div>
+                <h3>2) تجهيز الرسالة</h3>
+                <ol>
+                    <li>شيل المسافات وبدّل كل J بـ I.</li>
+                    <li>قسّم الرسالة لأزواج (كل حرفين سوا).</li>
+                    <li>إذا الزوج بي <b>حرفين متشابهين</b> (مثل LL) حط <b>X</b> بيناتهم.</li>
+                    <li>إذا بقى حرف وحده بالأخير زيد عليه <b>X</b>.</li>
+                </ol>
+                <div class="formula"><b>3) قواعد التشفير (لكل زوج):</b>
+                    <p style="margin:6px 0"><b>نفس الصف:</b> كل حرف ياخذ الحرف اللي <b>على يمينه</b> (وإذا بالآخر يرجع
+                        لأول
+                        الصف).</p>
+                    <p style="margin:6px 0"><b>نفس العمود:</b> كل حرف ياخذ الحرف اللي <b>تحته</b> (وإذا بالآخر يرجع لأول
+                        العمود).</p>
+                    <p style="margin:6px 0"><b>مستطيل (صف وعمود مختلفين):</b> كل حرف ياخذ الحرف اللي <b>بنفس صفه</b>
+                        وبـ<b>عمود
+                            الحرف الثاني</b>.</p>
+                </div>
+                <div class="tip">ارسم المستطيل بين الحرفين: الحرفين الجداد هم الزاويتين الثانيتين، وكل حرف ياخذ الزاوية
+                    اللي
+                    بنفس صفه.</div>
+            </div>
+            <h3>مثال: شفّر BALLOON بالمفتاح MONARCHY</h3>
+            <div class="box scroll" id="pEx"></div>
+            <h3>مثال: شفّر INSTRUMENTS بالمفتاح MONARCHY</h3>
+            <div class="box scroll" id="pEx2"></div>
+            <h3>جرّب بنفسك</h3>
+            <div class="box">
+                <div class="row">
+                    <div><label>النص</label><input id="pT" value="BALLOON"></div>
+                    <div><label>كلمة المفتاح</label><input id="pK" value="MONARCHY"></div>
+                </div>
+                <button class="btn" id="pGo">شفّر</button>
+                <div class="out" id="pOut"></div>
+            </div>
+        </section>
+
+        <section id="s5">
+            <h2>العملي: كود شفرة قيصر (Python)</h2>
+            <div class="box">
+                <p style="margin:0">هذا الكود اللي يدخل بالامتحان العملي. أول شي الكود كامل، بعدين نفهم شنو يسوي،
+                    ونفصّله قطعة
+                    قطعة، وبالأخير طريقة تحفظه بيها.</p>
+            </div>
+
+            <div class="codehead">
+                <h3>الكود كامل</h3><button class="btn alt" data-copy="fullCode">انسخ الكود</button>
+            </div>
+            <div class="code" id="fullCode"></div>
+
+            <h2>شنو هو التشفير، وشنو يسوي هذا الكود؟</h2>
+            <div class="box">
+                <p><b>التشفير (Encryption):</b> نحوّل الرسالة المفهومة (Plaintext) لرسالة ما تنفهم (Ciphertext) باستخدام
+                    <b>مفتاح</b>. و<b>فك التشفير (Decryption)</b> هو العكس: نرجّع الرسالة المشفرة لأصلها بنفس المفتاح.
+                </p>
+                <p><b>بشفرة قيصر</b> نزيح كل حرف بعدد ثابت (المفتاح k). مثلاً بمفتاح 3: A تصير D، وB تصير E، وHELLO تصير
+                    KHOOR.</p>
+                <div class="formula"><b>الكود يسوي نفس الخطوات اللي نسويها بالإيد:</b>
+                    <ol style="margin:6px 0 0">
+                        <li>ياخذ النص والمفتاح من المستخدم.</li>
+                        <li>يمشي على النص <b>حرف حرف</b>.</li>
+                        <li>كل حرف يحوّله لرقم (A=0 ... Z=25)، يجمع عليه المفتاح، ياخذ mod 26، ويرجّعه حرف.</li>
+                        <li>أي شي مو حرف (مسافة، رقم، علامة) يخليه مثل ما هو.</li>
+                        <li>بفك التشفير نفس الشي بالضبط، بس <b>يطرح</b> المفتاح بدل ما يجمعه.</li>
+                    </ol>
+                </div>
+                <div class="tip"><b>شنو يعني ord و chr؟</b><br><b dir="ltr">ord('A')</b> يرجّع رقم الحرف بالكمبيوتر
+                    (ASCII)
+                    وهو <b>65</b>، و <b dir="ltr">chr(65)</b> يرجّع الحرف <b>A</b>. نطرح 65 حتى يصير A=0 ... Z=25 مثل
+                    الشرح،
+                    وبعد الحساب نجمع 65 حتى يرجع حرف.</div>
+                <div class="scroll">
+                    <table>
+                        <tr>
+                            <th>الحرف</th>
+                            <th>A</th>
+                            <th>B</th>
+                            <th>C</th>
+                            <th>...</th>
+                            <th>Z</th>
+                            <th>a</th>
+                            <th>b</th>
+                            <th>...</th>
+                            <th>z</th>
+                        </tr>
+                        <tr>
+                            <td>ord</td>
+                            <td>65</td>
+                            <td>66</td>
+                            <td>67</td>
+                            <td>...</td>
+                            <td>90</td>
+                            <td>97</td>
+                            <td>98</td>
+                            <td>...</td>
+                            <td>122</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <h2>نفصّل الكود قطعة قطعة</h2>
+
+            <h3>القطعة 1: نعرّف الدالة ونجهّز النتيجة</h3>
+            <div class="code" data-part="1-2"></div>
+            <div class="box">
+                <ul style="margin:0">
+                    <li><span class="lnum">def encrypt(text, key)</span> نسوي دالة اسمها encrypt، تاخذ شيئين: النص
+                        <b dir="ltr">text</b> والمفتاح <b dir="ltr">key</b>.
+                    </li>
+                    <li><span class="lnum">result = ""</span> متغير فارغ، راح نلزق بيه الحروف المشفرة واحد واحد.</li>
+                </ul>
+            </div>
+
+            <h3>القطعة 2: نمشي على النص حرف حرف</h3>
+            <div class="code" data-part="3"></div>
+            <div class="box">
+                <p style="margin:0"><span class="lnum">for ch in text</span> لوب يمر على كل حرف بالنص، وبكل مرة الحرف
+                    الحالي
+                    يكون بالمتغير <b dir="ltr">ch</b>. يعني بـ HELLO أول مرة ch = H، بعدها E، بعدها L ...</p>
+            </div>
+
+            <h3>القطعة 3: إذا الحرف كبير (هنا قلب الكود)</h3>
+            <div class="code" data-part="4-5"></div>
+            <div class="box">
+                <p style="margin-top:0"><span class="lnum">ch.isupper()</span> تسأل: الحرف كبير (A–Z)؟ إذا إي، نطبّق
+                    القانون
+                    <b dir="ltr">C = (P + k) mod 26</b>. السطر الطويل نفككه من جوّه لبرّه، ومثالنا الحرف <b>H</b>
+                    والمفتاح
+                    <b>3</b>:
+                </p>
+                <div class="scroll">
+                    <table>
+                        <tr>
+                            <th>الخطوة</th>
+                            <th>الكود</th>
+                            <th>الناتج</th>
+                            <th>المعنى</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>ord(ch)</td>
+                            <td>72</td>
+                            <td>رقم H بالكمبيوتر</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>ord(ch) - 65</td>
+                            <td>7</td>
+                            <td>رقمه بالأبجدية (P)</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>... + key</td>
+                            <td>10</td>
+                            <td>نزيحه بالمفتاح (P + k)</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>... % 26</td>
+                            <td>10</td>
+                            <td>mod 26 حتى يلف إذا عبر Z</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>... + 65</td>
+                            <td>75</td>
+                            <td>نرجّعه رقم كمبيوتر</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>chr(...)</td>
+                            <td>K</td>
+                            <td>نحوّله حرف</td>
+                        </tr>
+                    </table>
+                </div>
+                <p style="margin-bottom:0"><span class="lnum">result +=</span> نلزق الحرف الجديد بآخر النتيجة.</p>
+            </div>
+
+            <h3>القطعة 4: إذا الحرف صغير</h3>
+            <div class="code" data-part="6-7"></div>
+            <div class="box">
+                <p style="margin:0">نفس القطعة 3 بالضبط، بس الحروف الصغيرة تبدي من <b>97</b> (رقم a) بدل 65. فنبدّل 65
+                    بـ 97
+                    بالمكانين.</p>
+            </div>
+
+            <h3>القطعة 5: أي شي غير الحروف</h3>
+            <div class="code" data-part="8-10"></div>
+            <div class="box">
+                <ul style="margin:0">
+                    <li><span class="lnum">else</span> إذا مو حرف كبير ولا صغير (مسافة، رقم، علامة) نلزقه مثل ما هو بدون
+                        تغيير.</li>
+                    <li><span class="lnum">return result</span> بعد ما يخلص اللوب، نرجّع النص المشفر كامل.</li>
+                </ul>
+            </div>
+
+            <h3>القطعة 6: دالة فك التشفير</h3>
+            <div class="code" data-part="13-22"></div>
+            <div class="box">
+                <p style="margin-top:0">نسخة من دالة التشفير، وبس شغلتين يتغيرن: <b>اسم الدالة decrypt</b>، و<b>+ key
+                        تصير −
+                        key</b> (السطر 17 و 19). لأن القانون صار <b dir="ltr">P = (C − k) mod 26</b>.</p>
+                <div class="tip"><b>ليش ما يطلع رقم سالب؟</b> بـ Python العملية <b dir="ltr">%</b> دايماً ترجّع رقم
+                    موجب،
+                    مثلاً <b dir="ltr">(1 - 3) % 26 = 24</b>، يعني نفس شغلة "إذا طلع سالب اجمع 26" اللي بالشرح.</div>
+            </div>
+
+            <h3>القطعة 7: البرنامج الرئيسي (الإدخال والإخراج)</h3>
+            <div class="code" data-part="25-32"></div>
+            <div class="box">
+                <ul style="margin:0">
+                    <li><span class="lnum">input(...)</span> ياخذ النص من المستخدم.</li>
+                    <li><span class="lnum">int(input(...))</span> ياخذ المفتاح ويحوّله رقم، لأن input دايماً يرجّع نص.
+                    </li>
+                    <li><span class="lnum">choice</span> المستخدم يختار 1 للتشفير أو 2 لفك التشفير.</li>
+                    <li><span class="lnum">if / else</span> حسب الاختيار نستدعي الدالة ونطبع الناتج.</li>
+                </ul>
+            </div>
+
+            <h3>تتبّع الكود: encrypt("HELLO", 3)</h3>
+            <div class="box scroll" id="trace"></div>
+
+            <h2>شلون تحفظه؟</h2>
+            <div class="box">
+                <div class="formula"><b>1) احفظ الهيكل بخمس كلمات:</b>
+                    <div class="f">دالة ← نتيجة فارغة ← لوب ← (كبير / صغير / غيره) ← رجّع</div>
+                </div>
+                <div class="formula"><b>2) احفظ سطر القانون بأربع كلمات: رقّمه، زيحه، لفّه، رجّعه</b>
+                    <div class="f">ord(ch) - 65 → + key → % 26 → chr(... + 65)</div>
+                </div>
+                <div class="formula"><b>3) احفظ ثلاث أرقام وإشارة وحدة:</b>
+                    <div class="f">65 = A الكبير · 97 = a الصغير · 26 = عدد الحروف</div>
+                    <div class="f">التشفير + key · فك التشفير − key</div>
+                </div>
+                <div class="tip"><b>طريقة الحفظ:</b> اكتب دالة التشفير بس، لأن فك التشفير نسخة منها: انسخها، بدّل الاسم،
+                    وبدّل
+                    + بـ −. والحرف الصغير نسخة من الكبير بس 97 بدل 65.</div>
+            </div>
+
+            <h3>اختبر حفظك: املأ الفراغات</h3>
+            <div class="box">
+                <p style="margin-top:0">اكتب الشي الناقص بكل فراغ، وبعدين اضغط تحقق.</p>
+                <div class="code" id="fillCode"></div>
+                <button class="btn" id="fGo">تحقق</button><button class="btn alt" id="fShow">اعرض الجواب</button>
+                <div class="fb" id="fFb"></div>
+            </div>
+
+            <h3>جرّب بنفسك (شوف شنو يطلع البرنامج)</h3>
+            <div class="box">
+                <div class="row">
+                    <div><label>Enter text</label><input id="kT" value="Hello World"></div>
+                    <div><label>Enter key</label><input id="kK" type="number" value="3"></div>
+                    <div><label>Choose</label><select id="kM">
+                            <option value="1">1 = encrypt</option>
+                            <option value="2">2 = decrypt</option>
+                        </select></div>
+                </div>
+                <button class="btn" id="kGo">شغّل</button>
+                <div class="term" id="kOut"></div>
+            </div>
+        </section>
+
+        <section id="s4">
+            <h2>اختبر نفسك</h2>
+            <div class="box">
+                <div class="bar"><i id="qBar"></i></div>
+                <p id="qInfo" style="margin:6px 0;color:var(--mut)"></p>
+                <div id="qBox"></div>
+            </div>
+        </section>
+    </main>
+    <footer>تم الإنشاء بواسطة <b>eagles team </b><br>جميع الحقوق محفوظة © 2026 لفريق النسور</footer>
+
+    <script>
+        /* ===== رابط قناة اليوتيوب (أو البلاي ليست) =====
+           حط الرابط بين علامتي التنصيص. إذا فارغ يطلع "الرابط قريباً". */
+        const YT_URL = 'https://youtube.com/@cipherxtechnologyteam?si=jLlFgoYpZoUCuMyU';
+        const $ = id => document.getElementById(id);
+        $('ytBox').innerHTML = `<span class="ic"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><div class="tx"><b>شروحات المحاضرات على اليوتيوب</b><span>شوفوا الشرح بالقناة أول، وبعدين ارجعوا هنا للأمثلة والتمارين.</span></div>` + (YT_URL ? `<a class="btn" href="${YT_URL}" target="_blank" rel="noopener">قناة اليوتيوب</a>` : '<span class="btn soon">الرابط قريباً</span>');
+        const A = n => String.fromCharCode(65 + (((n % 26) + 26) % 26)), I = c => c.charCodeAt(0) - 65, clean = s => s.toUpperCase().replace(/[^A-Z]/g, '');
+        const md = n => ((n % 26) + 26) % 26;
+
+        /* ---- Caesar ---- */
+        function caesar(t, k, dir) {return t.split('').map(ch => {const p = I(ch), r = md(dir == 'e' ? p + k : p - k); return {ch, p, r, c: A(r)}})}
+        function caesarHtml(t, k, dir) {
+            const s = caesar(t, k, dir), e = dir == 'e';
+            const res = s.map(x => x.c).join('');
+            let h = '<table><tr><th>الحرف</th><th>رقمه</th><th>الحساب</th><th>الناتج</th><th>الحرف الجديد</th></tr>';
+            s.forEach(x => {const raw = e ? x.p + k : x.p - k; h += `<tr><td>${x.ch}</td><td>${x.p}</td><td>(${x.p} ${e ? '+' : '−'} ${k}) = ${raw}${raw < 0 || raw > 25 ? ' → mod 26' : ''}</td><td>${x.r}</td><td><b>${x.c}</b></td></tr>`});
+            return h + `</table><div class="res">${res}</div>`
+        }
+        function strips(k) {
+            let a = '<div class="strip">', c = '<div class="strip p">', d = '<div class="strip c">';
+            for (let i = 0; i < 26; i++) {a += `<span class="i">${i}</span>`; c += `<span>${A(i)}</span>`; d += `<span>${A(i + k)}</span>`}
+            return `<div style="width:max-content;margin:auto">${a}</div>${c}</div>${d}</div></div><p style="text-align:center;color:var(--mut);margin:2px">الصف الأول: الأبجدية الأصلية، الصف الثاني: بعد الإزاحة بمقدار k=${k}</p>`
+        }
+        $('cAlpha').innerHTML = strips(3);
+        $('cEx').innerHTML = caesarHtml('HELLO', 3, 'e');
+        $('cDec').innerHTML = caesarHtml('KHOOR', 3, 'd');
+        $('cGo').onclick = () => {
+            const t = clean($('cT').value), k = parseInt($('cK').value) || 0;
+            $('cOut').innerHTML = t ? caesarHtml(t, k, $('cM').value) : '<div class="warn">اكتب نص بالحروف الإنكليزية.</div>'
+        };
+        $('cGo').click();
+
+        /* ---- Rail fence ---- */
+        const rowOf = (i, k) => {if (k < 2) return 0; const p = 2 * (k - 1), m = i % p; return m < k ? m : p - m};
+        function railEnc(t, k) {const rows = Array.from({length: k}, () => '');[...t].forEach((c, i) => rows[rowOf(i, k)] += c); return rows}
+        function railDec(c, k) {
+            const n = c.length, cnt = Array(k).fill(0); for (let i = 0; i < n; i++)cnt[rowOf(i, k)]++;
+            const rows = []; let pos = 0; cnt.forEach(m => {rows.push(c.slice(pos, pos + m)); pos += m});
+            const used = Array(k).fill(0); let out = ''; for (let i = 0; i < n; i++) {const r = rowOf(i, k); out += rows[r][used[r]++]} return {rows, out, cnt}
+        }
+        function gridHtml(chars, k) {
+            let h = `<div class="grid" style="grid-template-columns:repeat(${chars.length},32px)">`;
+            for (let r = 0; r < k; r++)for (let i = 0; i < chars.length; i++)h += rowOf(i, k) == r ? `<div class="r${r}">${chars[i]}</div>` : '<div>·</div>';
+            return h + '</div>'
+        }
+        function railEncHtml(t, k) {
+            const rows = railEnc(t, k);
+            return `<p>1) نكتب الحروف بالزكزاك على ${k} صفوف:</p>${gridHtml(t, k)}<p>2) نقرأ الصفوف بالترتيب:</p><div class="lines">${rows.map((r, i) => `صف ${i + 1}: <i>${r}</i>`).join('<br>')}</div><div class="res">${rows.join('')}</div>`
+        }
+        function railDecHtml(c, k) {
+            const d = railDec(c, k);
+            return `<p>1) نحسب عدد الحروف في كل صف (${d.cnt.join('، ')}) ونقسّم النص المشفر عليها:</p><div class="lines">${d.rows.map((r, i) => `صف ${i + 1}: <i>${r}</i>`).join('<br>')}</div><p>2) نملأ الزكزاك ثم نقرأ بحركة الزكزاك:</p>${gridHtml(d.out, k)}<div class="res">${d.out}</div>`
+        }
+        $('rEx2').innerHTML = railEncHtml('HELLOWORLD', 2);
+        $('rEx3').innerHTML = railEncHtml('HELLOWORLD', 3);
+        $('rDec2').innerHTML = railDecHtml('HLOOLELWRD', 2);
+        $('rDec3').innerHTML = railDecHtml('HOLELWRDLO', 3);
+        $('rGo').onclick = () => {
+            const t = clean($('rT').value), k = +$('rK').value;
+            $('rOut').innerHTML = t ? ($('rM').value == 'e' ? railEncHtml(t, k) : railDecHtml(t, k)) : '<div class="warn">اكتب نص بالحروف الإنكليزية.</div>'
+        };
+        $('rGo').click();
+
+        /* ---- Hill ---- */
+        function mx(v, cols, cls) {return `<div class="mx" style="grid-template-columns:repeat(${cols},auto)">${v.map(x => `<span${cls ? ' class="' + cls + '"' : ''}>${x}</span>`).join('')}</div>`}
+        function hillHtml(t, K, n, lab) {
+            lab = lab || 'C'; const kn = lab == 'P' ? 'K⁻¹' : 'K';
+            let s = t; const padN = (n - s.length % n) % n; s += 'X'.repeat(padN);
+            let out = '', h = `<div class="eq">${kn} = ${mx(K, n)}</div>${padN ? `<p style="text-align:center">ضفنا ${'X'.repeat(padN)} حتى تكتمل المجموعة الأخيرة</p>` : ''}`;
+            for (let i = 0; i < s.length; i += n) {
+                const P = [...Array(n)].map((_, j) => I(s[i + j]));
+                const S = [], R = []; let lines = '';
+                for (let r = 0; r < n; r++) {
+                    const row = K.slice(r * n, r * n + n), u = row.reduce((z, v, j) => z + v * P[j], 0), rr = md(u); S.push(u); R.push(rr); out += A(rr);
+                    lines += `${lab}${r + 1} = ${row.map((v, j) => v + '×' + P[j]).join(' + ')} = ${u}${u > 25 ? ' → ' + u + ' mod 26 = ' + rr : ''}<br>`
+                }
+                h += `<div class="box" style="padding:8px 12px"><b>المجموعة ${s.slice(i, i + n)}</b> (${[...s.slice(i, i + n)].map((c, j) => c + '=' + P[j]).join('، ')})
+  <div class="eq">${mx(K, n)} × ${mx(P, 1)} = ${mx(S, 1)} ≡ ${mx(R, 1)} (mod 26) = ${mx([...R].map(A), 1, 'L')}</div>
+  <div class="calc">${lines}</div></div>`
+            }
+            return {html: h + `<div class="res">${out}</div>`, out}
+        }
+        const inv26 = a => {a = md(a); for (let x = 1; x < 26; x++)if (a * x % 26 == 1) return x; return null};
+        function det(K, n) {return n == 2 ? K[0] * K[3] - K[1] * K[2] : K[0] * (K[4] * K[8] - K[5] * K[7]) - K[1] * (K[3] * K[8] - K[5] * K[6]) + K[2] * (K[3] * K[7] - K[4] * K[6])}
+        function adj(K, n) {
+            if (n == 2) return [K[3], -K[1], -K[2], K[0]];
+            const mi = (r, c) => {const v = []; for (let i = 0; i < 3; i++)for (let j = 0; j < 3; j++)if (i != r && j != c) v.push(K[i * 3 + j]); return v[0] * v[3] - v[1] * v[2]};
+            const C = []; for (let i = 0; i < 3; i++)for (let j = 0; j < 3; j++)C.push(((i + j) % 2 ? -1 : 1) * mi(i, j));
+            return [0, 1, 2].flatMap(i => [0, 1, 2].map(j => C[j * 3 + i]))
+        }
+        function hillInv(K, n) {const d = det(K, n), di = inv26(d); if (di == null) return null; return adj(K, n).map(v => md(di * v))}
+        function hillDecHtml(c, K, n) {
+            const d = det(K, n), dm = md(d), di = inv26(d);
+            let h = `<div class="eq">K = ${mx(K, n)}</div><p><b>1) المحدد det:</b></p>`;
+            h += n == 2 ? `<div class="calc">det = (${K[0]}×${K[3]}) − (${K[1]}×${K[2]}) = ${K[0] * K[3]} − ${K[1] * K[2]} = ${d}${d != dm ? ' → ' + d + ' mod 26 = ' + dm : ''}</div>`
+                : `<div class="calc">det = ${K[0]}(${K[4]}×${K[8]} − ${K[5]}×${K[7]}) − ${K[1]}(${K[3]}×${K[8]} − ${K[5]}×${K[6]}) + ${K[2]}(${K[3]}×${K[7]} − ${K[4]}×${K[6]})<br>det = ${K[0]}×${K[4] * K[8] - K[5] * K[7]} − ${K[1]}×${K[3] * K[8] - K[5] * K[6]} + ${K[2]}×${K[3] * K[7] - K[4] * K[6]} = ${d}${d != dm ? ' → ' + d + ' mod 26 = ' + dm : ''}</div>`;
+            if (di == null) return {html: h + `<div class="warn">det = ${dm} يشترك ويه 26 بعامل، فالمصفوفة <b>ما إلها معكوس</b> وما نكدر نفك التشفير بيها. جرّب مصفوفة ثانية.</div>`, out: ''};
+            h += `<p><b>2) معكوس det:</b> ندوّر على رقم إذا ضربناه بـ ${dm} يطلع الباقي 1</p><div class="calc">${dm} × ${di} = ${dm * di} → ${dm * di} mod 26 = 1 &nbsp;⇒&nbsp; det⁻¹ = ${di}</div>`;
+            const A0 = adj(K, n), Am = A0.map(md), Ki = Am.map(v => md(di * v));
+            h += `<p><b>3) adj(K):</b> ${n == 2 ? 'نبدّل مكان a و d، ونخلي b و c سالبة' : 'نحسب العوامل المرافقة (cofactors) ونقلبها'}، وبعدين mod 26</p><div class="eq">adj(K) = ${mx(A0, n)} ≡ ${mx(Am, n)}</div>`;
+            h += `<p><b>4) K⁻¹ = det⁻¹ × adj(K) mod 26:</b></p><div class="eq">K⁻¹ = ${di} × ${mx(Am, n)} = ${mx(Am.map(v => di * v), n)} ≡ ${mx(Ki, n)}</div>`;
+            h += `<p><b>5) نضرب K⁻¹ بكل مجموعة من النص المشفر:</b></p>`;
+            if (c.length % n) h += `<div class="warn">طول النص المشفر لازم يقبل القسمة على ${n}، فكمّلناه بـ X.</div>`;
+            const r = hillHtml(c, Ki, n, 'P');
+            return {html: h + r.html, out: r.out}
+        }
+        $('hF2').innerHTML = mx(['a', 'b', 'c', 'd'], 2) + ' × ' + mx(['P1', 'P2'], 1) + ' = ' + mx(['C1', 'C2'], 1);
+        $('hF3').innerHTML = mx(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'], 3) + ' × ' + mx(['P1', 'P2', 'P3'], 1) + ' = ' + mx(['C1', 'C2', 'C3'], 1);
+        $('hEx').innerHTML = hillHtml('HELP', [3, 3, 2, 5], 2).html;
+        $('hEx3').innerHTML = hillHtml('ACT', [6, 24, 1, 13, 16, 10, 20, 17, 15], 3).html;
+        $('hFi').innerHTML = 'K⁻¹ = det⁻¹ × ' + mx(['d', '−b', '−c', 'a'], 2) + ' mod 26';
+        $('hDec').innerHTML = hillDecHtml('HIAT', [3, 3, 2, 5], 2).html;
+        $('hDec3').innerHTML = hillDecHtml('POH', [6, 24, 1, 13, 16, 10, 20, 17, 15], 3).html;
+        const DEF = {2: [3, 3, 2, 5], 3: [6, 24, 1, 13, 16, 10, 20, 17, 15]};
+        function buildM() {const n = +$('hS').value; $('hM').innerHTML = `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:6px;direction:ltr">` + DEF[n].map((v, i) => `<input id="hm${i}" type="number" value="${v}">`).join('') + '</div>'; $('hT').value = $('hO').value == 'd' ? (n == 2 ? 'HIAT' : 'POH') : (n == 2 ? 'HELP' : 'ACT')}
+        $('hS').onchange = $('hO').onchange = () => {buildM(); $('hGo').click()}; buildM();
+        $('hGo').onclick = () => {
+            const n = +$('hS').value, t = clean($('hT').value), K = [...Array(n * n)].map((_, i) => parseInt($('hm' + i).value) || 0);
+            $('hOut').innerHTML = t ? ($('hO').value == 'd' ? hillDecHtml(t, K, n) : hillHtml(t, K, n)).html : '<div class="warn">اكتب نص بالحروف الإنكليزية.</div>'
+        };
+        $('hGo').click();
+
+        /* ---- Playfair ---- */
+        function pfSquare(key) {const sq = []; for (const ch of clean(key).replace(/J/g, 'I') + 'ABCDEFGHIKLMNOPQRSTUVWXYZ') if (!sq.includes(ch)) sq.push(ch); return sq}
+        function pfPrep(t) {
+            t = clean(t).replace(/J/g, 'I'); const p = [], notes = []; let i = 0;
+            while (i < t.length) {
+                const a = t[i], b = t[i + 1], f = a == 'X' ? 'Q' : 'X';
+                if (b === undefined) {p.push(a + f); notes.push(`بقى ${a} وحده بالأخير فضفنا ${f}`); i++}
+                else if (a == b) {p.push(a + f); notes.push(`${a}${a} حرفين متشابهين فحطينا ${f} بيناتهم`); i++}
+                else {p.push(a + b); i += 2}
+            }
+            return {p, notes}
+        }
+        function pfPair(sq, pr, dir) {
+            const ia = sq.indexOf(pr[0]), ib = sq.indexOf(pr[1]), ra = ia / 5 | 0, ca = ia % 5, rb = ib / 5 | 0, cb = ib % 5; let x, y, rule;
+            if (ra == rb) {x = ra * 5 + (ca + dir + 5) % 5; y = rb * 5 + (cb + dir + 5) % 5; rule = dir > 0 ? 'نفس الصف ← الحرف اللي على اليمين' : 'نفس الصف ← الحرف اللي على اليسار'}
+            else if (ca == cb) {x = ((ra + dir + 5) % 5) * 5 + ca; y = ((rb + dir + 5) % 5) * 5 + cb; rule = dir > 0 ? 'نفس العمود ← الحرف اللي تحته' : 'نفس العمود ← الحرف اللي فوقه'}
+            else {x = ra * 5 + cb; y = rb * 5 + ca; rule = 'مستطيل ← الزاوية اللي بنفس الصف'}
+            return {o: sq[x] + sq[y], rule, from: [ia, ib], to: [x, y]}
+        }
+        function sqHtml(sq, keyLen, mark, sm) {
+            return `<div class="sq${sm ? ' sm' : ''}">${sq.map((c, i) => {let k = ''; if (mark) {const f = mark.from.includes(i), t = mark.to.includes(i); k = f && t ? 'r2' : f ? 'r0' : t ? 'r1' : ''} else if (i < keyLen) k = 'key'; return `<div${k ? ` class="${k}"` : ''}>${c}</div>`}).join('')}</div>`
+        }
+        const keyLen = key => new Set(clean(key).replace(/J/g, 'I')).size;
+        function pfHtml(t, key, dir) {
+            const sq = pfSquare(key), e = dir > 0; let pairs, notes = [];
+            if (e) {const r = pfPrep(t); pairs = r.p; notes = r.notes}
+            else {let c = clean(t).replace(/J/g, 'I'); if (c.length % 2) c += 'X'; pairs = c.match(/../g) || []}
+            const res = pairs.map(pr => pfPair(sq, pr, dir)), out = res.map(r => r.o).join('');
+            let h = `<p>1) نبني المربع من المفتاح <b dir="ltr">${clean(key)}</b>:</p>${sqHtml(sq, keyLen(key))}`;
+            h += `<p>2) ${e ? 'نجهّز الرسالة ونقسّمها أزواج' : 'نقسّم النص المشفر أزواج'}:</p><div class="res" style="font-size:20px">${pairs.join(' ')}</div>`;
+            if (notes.length) h += `<div class="tip">${notes.join('<br>')}</div>`;
+            h += `<p>3) ${e ? 'نشفّر' : 'نفك'} كل زوج:</p><p class="legend"><span style="background:var(--a2);border:1.5px solid var(--a)"></span>الزوج الأصلي <span style="background:var(--k2);border:1.5px solid var(--k)"></span>الناتج <span style="background:var(--r2);border:1.5px solid var(--r)"></span>الاثنين</p>`;
+            h += `<div class="pairs">${res.map((r, i) => `<div class="pc"><b>${pairs[i]} → ${r.o}</b>${sqHtml(sq, 0, r, 1)}<small>${r.rule}</small></div>`).join('')}</div>`;
+            h += `<div class="res">${out}</div>`;
+            if (!e && /X/.test(out)) h += `<div class="tip">إذا بي X زايدة بين حرفين متشابهين أو بالأخير، شيلها حتى تطلع الرسالة الأصلية.</div>`;
+            return {html: h, out}
+        }
+        $('pSqKey').innerHTML = `<p style="text-align:center;margin:4px">مثال: المفتاح <b dir="ltr">MONARCHY</b> (الحروف الملوّنة من المفتاح)</p>` + sqHtml(pfSquare('MONARCHY'), 8);
+        $('pEx').innerHTML = pfHtml('BALLOON', 'MONARCHY', 1).html;
+        $('pEx2').innerHTML = pfHtml('INSTRUMENTS', 'MONARCHY', 1).html;
+        $('pGo').onclick = () => {
+            const t = clean($('pT').value), k = clean($('pK').value);
+            $('pOut').innerHTML = t && k ? pfHtml(t, k, 1).html : '<div class="warn">اكتب النص وكلمة المفتاح بالحروف الإنكليزية.</div>'
+        };
+        $('pGo').click();
+
+        /* ---- Practical: Caesar code ---- */
+        const ENC = `def encrypt(text, key):
+    result = ""
+    for ch in text:
+        if ch.isupper():
+            result += chr((ord(ch) - 65 + key) % 26 + 65)
+        elif ch.islower():
+            result += chr((ord(ch) - 97 + key) % 26 + 97)
+        else:
+            result += ch
+    return result`;
+        const DEC = ENC.replace('def encrypt', 'def decrypt').replace(/\+ key\)/g, '- key)');
+        const FULL = `${ENC}
+
+
+${DEC}
+
+
+text = input("Enter text: ")
+key = int(input("Enter key: "))
+choice = input("1 = encrypt, 2 = decrypt: ")
+
+if choice == "1":
+    print("Encrypted:", encrypt(text, key))
+else:
+    print("Decrypted:", decrypt(text, key))`;
+        const KW = /\b(def|for|in|if|elif|else|return)\b/g, FN = /\b(encrypt|decrypt|chr|ord|input|int|print|isupper|islower)\b/g;
+        function hl(code) {
+            return code.split('\n').map(line => {
+                const esc = line.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+                const parts = esc.split(/("[^"]*")/);
+                const out = parts.map((pt, i) => i % 2 ? `<span class="st">${pt}</span>` : pt.replace(KW, '<span class="kw">$1</span>').replace(FN, '<span class="fn">$1</span>').replace(/\b(\d+)\b/g, '<span class="nu">$1</span>')).join('');
+                return `<div>${out || ' '}</div>`
+            }).join('')
+        }
+        $('fullCode').innerHTML = hl(FULL);
+        const FL = FULL.split('\n');
+        document.querySelectorAll('[data-part]').forEach(e => {const [a, b] = e.dataset.part.split('-').map(Number); e.style.counterReset = 'ln ' + (a - 1); e.innerHTML = hl(FL.slice(a - 1, b || a).join('\n'))});
+        const SRC = {fullCode: FULL};
+        const FILL = `def encrypt(text, key):
+    result = @0
+    for ch @1 text:
+        if ch.isupper():
+            result += chr((ord(ch)@2 + key) % 26 + 65)
+        elif ch.islower():
+            result += chr((ord(ch) - 97@3) @4 + 97)
+        else:
+            result += ch
+    @6 result`;
+        const FA = ['""', 'in', '- 65', '+ key', '% 26', '', 'return'];
+        $('fillCode').innerHTML = FILL.split('\n').map(l => `<div>${l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/@(\d)/g, (m, i) => `<input class="blank" data-i="${i}" size="${Math.max(3, FA[i].length + 1)}" autocomplete="off" spellcheck="false">`)}</div>`).join('');
+        const nrm = v => v.replace(/\s+/g, '').replace(/'/g, '"');
+        $('fGo').onclick = () => {
+            let ok = 0, all = 0; document.querySelectorAll('#fillCode .blank').forEach(inp => {all++; const g = nrm(inp.value) == nrm(FA[inp.dataset.i]); if (g) ok++; inp.style.borderColor = g ? 'var(--a)' : 'var(--r)'});
+            $('fFb').innerHTML = ok == all ? '<span class="ok">احسنت، كلهن صح! حافظ الكود.</span>' : `<span class="no">${ok} من ${all} صح. راجع الفراغات الحمر.</span>`
+        };
+        $('fShow').onclick = () => {document.querySelectorAll('#fillCode .blank').forEach(inp => {inp.value = FA[inp.dataset.i]; inp.style.borderColor = 'var(--a)'}); $('fFb').innerHTML = '<span class="ok">هاي الأجوبة، غطّيها وجرّب مرة ثانية.</span>'};
+        document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
+            const t = SRC[b.dataset.copy], done = () => {b.textContent = 'انسخ ✓'; setTimeout(() => b.textContent = 'انسخ الكود', 1500)};
+            if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => { }); else done()
+        });
+        const pyCaesar = (t, k) => [...t].map(ch => /[A-Z]/.test(ch) ? String.fromCharCode(md(ch.charCodeAt(0) - 65 + k) + 65) : /[a-z]/.test(ch) ? String.fromCharCode(md(ch.charCodeAt(0) - 97 + k) + 97) : ch).join('');
+        (() => {
+            let h = '<table><tr><th>ch</th><th>ord(ch)</th><th>ord(ch) - 65</th><th>+ key</th><th>% 26</th><th>+ 65</th><th>chr</th><th>result</th></tr>', r = '';
+            for (const ch of 'HELLO') {const o = ch.charCodeAt(0), a = o - 65, b = a + 3, c = b % 26, d = c + 65; r += String.fromCharCode(d); h += `<tr><td>${ch}</td><td>${o}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${d}</td><td><b>${String.fromCharCode(d)}</b></td><td>"${r}"</td></tr>`}
+            $('trace').innerHTML = h + '</table><div class="res">KHOOR</div>'
+        })();
+        $('kGo').onclick = () => {
+            const t = $('kT').value, k = parseInt($('kK').value) || 0, m = $('kM').value;
+            const res = pyCaesar(t, m == '1' ? k : -k);
+            const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+            $('kOut').innerHTML = `Enter text: <span class="in">${e(t)}</span>\nEnter key: <span class="in">${k}</span>\n1 = encrypt, 2 = decrypt: <span class="in">${m}</span>\n${m == '1' ? 'Encrypted' : 'Decrypted'}: ${e(res)}`
+        };
+        $('kGo').click();
+
+        /* ---- Quiz ---- */
+        const W = ['NETWORK', 'SECURITY', 'CIPHER', 'MESSAGE', 'SECRET', 'KEYBOARD', 'ENCRYPT', 'PRIVACY', 'ANSWER', 'STUDENT', 'BRIDGE', 'SCIENCE', 'WINDOW', 'HELP', 'LOGIN', 'SERVER'];
+        const MS = [[3, 3, 2, 5], [2, 3, 1, 4], [1, 2, 3, 5], [3, 2, 1, 1]];
+        const MS3 = [[6, 24, 1, 13, 16, 10, 20, 17, 15], [2, 4, 5, 9, 2, 1, 3, 17, 7]];
+        const PK = ['MONARCHY', 'KEYWORD', 'SECURITY', 'PLAYFAIR', 'EAGLES'];
+        const pick = a => a[Math.floor(Math.random() * a.length)];
+        const gens = {
+            ce() {const t = pick(W), k = 2 + Math.floor(Math.random() * 9); return {p: `شفّر الكلمة <b dir="ltr">${t}</b> بشفرة قيصر بمفتاح k = ${k}.`, a: caesar(t, k, 'e').map(x => x.c).join(''), s: caesarHtml(t, k, 'e')}},
+            cd() {const t = pick(W), k = 2 + Math.floor(Math.random() * 9), c = caesar(t, k, 'e').map(x => x.c).join(''); return {p: `فك تشفير النص <b dir="ltr">${c}</b> المشفر بقيصر بمفتاح k = ${k}.`, a: t, s: caesarHtml(c, k, 'd')}},
+            re() {const t = pick(W), k = pick([2, 3]); return {p: `شفّر <b dir="ltr">${t}</b> بشفرة الزكزاك بمفتاح ${k}.`, a: railEnc(t, k).join(''), s: railEncHtml(t, k)}},
+            rd() {const t = pick(W), k = pick([2, 3]), c = railEnc(t, k).join(''); return {p: `فك تشفير <b dir="ltr">${c}</b> المشفر بالزكزاك بمفتاح ${k}.`, a: t, s: railDecHtml(c, k)}},
+            hd() {const n = pick([2, 3]), t = n == 2 ? pick(['HELP', 'CODE', 'WORD', 'SAFE', 'MATH']) : pick(['ACT', 'CAT', 'DOG', 'KEY', 'SUN']), K = n == 2 ? pick(MS) : pick(MS3), c = hillHtml(t, K, n).out, r = hillDecHtml(c, K, n); return {p: `فك تشفير <b dir="ltr">${c}</b> المشفر بشفرة هيل ${n}×${n} بالمصفوفة ${mx(K, n)}.`, a: t, s: r.html}},
+            pe() {const t = pick(W).replace(/J/g, 'I'), k = pick(PK), r = pfHtml(t, k, 1); return {p: `شفّر <b dir="ltr">${t}</b> بشفرة بلاي فير بالمفتاح <b dir="ltr">${k}</b>. (حط X بين الحروف المتشابهة وبالأخير إذا لزم)`, a: r.out, s: r.html}},
+            he() {const n = pick([2, 3]), t = n == 2 ? pick(['HELP', 'CODE', 'WORD', 'SAFE', 'MATH']) : pick(['ACT', 'CAT', 'DOG', 'KEY', 'SUN']), K = n == 2 ? pick(MS) : pick(MS3), r = hillHtml(t, K, n); return {p: `شفّر <b dir="ltr">${t}</b> بشفرة هيل ${n}×${n} بالمصفوفة ${mx(K, n)}.`, a: r.out, s: r.html}}
+        };
+        const order = ['ce', 'cd', 're', 'rd', 'he', 'hd', 'pe', 'cd', 'rd', 'hd', 'pe', 'he'];
+        let qi = 0, score = 0, cur = null, done = false;
+        function nextQ() {
+            if (qi >= order.length) {
+                $('qBar').style.width = '100%'; $('qInfo').textContent = '';
+                $('qBox').innerHTML = `<h3>خلص الاختبار</h3><div class="res">${score} / ${order.length}</div><p>${score >= order.length * .8 ? 'ممتاز! انت متمكن.' : score >= order.length / 2 ? 'زين، راجع الأسئلة اللي غلطت بيها.' : 'راجع الشرح وعيد المحاولة.'}</p><button class="btn" id="again">اختبار جديد</button>`;
+                $('again').onclick = () => {qi = 0; score = 0; nextQ()}; return
+            }
+            cur = gens[order[qi]](); done = false;
+            $('qBar').style.width = (qi / order.length * 100) + '%'; $('qInfo').textContent = `سؤال ${qi + 1} من ${order.length} — النتيجة: ${score}`;
+            $('qBox').innerHTML = `<p class="q">${cur.p}</p><label>جوابك (حروف إنكليزية)</label><input id="qA" autocomplete="off" autocapitalize="characters"><button class="btn" id="qChk">تحقق</button><button class="btn alt" id="qSol">اعرض الحل</button><div class="fb" id="qFb"></div><div id="qS"></div>`;
+            $('qChk').onclick = () => {
+                if (done) return; const v = clean($('qA').value); if (!v) {$('qFb').innerHTML = '<span class="no">اكتب جوابك أول.</span>'; return }
+                done = true; const ok = v == cur.a; if (ok) score++;
+                $('qFb').innerHTML = ok ? '<span class="ok">احسنت، جوابك صحيح!</span>' : `<span class="no">جوابك غلط. الصحيح: <span dir="ltr">${cur.a}</span></span>`;
+                $('qS').innerHTML = '<h3>الحل</h3>' + cur.s + '<button class="btn" id="nx">السؤال التالي</button>'; $('nx').onclick = () => {qi++; nextQ()}
+            };
+            $('qSol').onclick = () => {if (!done) {done = true; $('qFb').innerHTML = `<span class="no">الإجابة: <span dir="ltr">${cur.a}</span></span>`; $('qS').innerHTML = '<h3>الحل</h3>' + cur.s + '<button class="btn" id="nx">السؤال التالي</button>'; $('nx').onclick = () => {qi++; nextQ()}} }
+        }
+        nextQ();
+
+        /* ---- Tabs ---- */
+        const names = ['قيصر', 'الزكزاك', 'هيل', 'بلاي فير', 'العملي', 'الاختبار'];
+        names.forEach((n, i) => {const b = document.createElement('button'); b.textContent = n; b.onclick = () => show(i); $('nav').appendChild(b)});
+        function show(i) {document.querySelectorAll('section').forEach((s, j) => s.classList.toggle('on', i == j));[...$('nav').children].forEach((b, j) => b.classList.toggle('on', i == j)); window.scrollTo(0, 0)}
+        show(0);
+    </script>
+</body>
+
+</html>
